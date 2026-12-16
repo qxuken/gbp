@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tools/router"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/router"
 
 	"github.com/qxuken/gbp/internals/models"
 	"github.com/qxuken/gbp/internals/seed"

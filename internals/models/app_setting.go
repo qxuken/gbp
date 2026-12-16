@@ -3,7 +3,7 @@ package models
 import (
 	"database/sql"
 
-	"github.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
 // ensures that the Article struct satisfy the core.RecordProxy interface

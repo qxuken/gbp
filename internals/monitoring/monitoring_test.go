@@ -2,7 +2,6 @@ package monitoring
 
 import (
 	"bytes"
-	"context"
 	"encoding/json"
 	"errors"
 	"log/slog"
@@ -15,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pocketbase/dbx"
-	"github.com/pocketbase/pocketbase/core"
-	"github.com/pocketbase/pocketbase/tests"
-	"github.com/pocketbase/pocketbase/tools/types"
+	"ganigeorgiev.com/pocketbase/dbx"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/tests"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 	"github.com/prometheus/client_golang/prometheus"
 
 	"github.com/qxuken/gbp/internals/models"
@@ -197,7 +196,7 @@ func TestBackupMetrics(t *testing.T) {
 	}
 
 	before := time.Now()
-	if err := app.CreateBackup(context.Background(), "test_backup.zip"); err != nil {
+	if err := app.CreateBackup("test_backup.zip"); err != nil {
 		t.Fatal(err)
 	}
 	last := metricValue(t, reg, "gbp_backup_last_success_timestamp_seconds", nil)
@@ -209,7 +208,7 @@ func TestBackupMetrics(t *testing.T) {
 	app.OnBackupCreate().BindFunc(func(e *core.BackupEvent) error {
 		return errors.New("upload failed")
 	})
-	if err := app.CreateBackup(context.Background(), "failed_backup.zip"); err == nil {
+	if err := app.CreateBackup("failed_backup.zip"); err == nil {
 		t.Fatal("want backup error")
 	}
 

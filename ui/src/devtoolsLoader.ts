@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier */
-import '@/tanstack.devtools.tsx';
+import '@/tanstack.devtools';
 
 import '@/tweakpane';
-import '@/api/dictionaries/loader.devtools.ts';
-import '@/store/auth.devtools.ts';
-import '@/store/logger.devtools.ts';
+import '@/api/dictionaries/loader.devtools';
+import '@/store/auth.devtools';
+import '@/store/logger.devtools';
