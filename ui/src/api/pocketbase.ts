@@ -15,20 +15,22 @@ if (!import.meta.env.PROD && typeof window !== 'undefined') {
 }
 
 if (authStore.isValid) {
-  authRefresh().catch(() => {
-    toast.error('You have been unauthorized');
-  });
-}
-
-export async function authRefresh() {
-  try {
-    return await pbClient.collection('users').authRefresh();
-  } catch (e) {
-    if (e instanceof ClientResponseError && !e.isAbort) {
-      pbClient.authStore.clear();
-    }
-    throw e;
-  }
+  const token = authStore.token;
+  // PocketBase tries to decode an empty JSON POST if its length is unknown.
+  pbClient
+    .collection('users')
+    .authRefresh({ body: {} })
+    .catch((error: unknown) => {
+      if (
+        error instanceof ClientResponseError &&
+        !error.isAbort &&
+        (error.status === 401 || error.status === 403) &&
+        authStore.token === token
+      ) {
+        authStore.clear();
+        toast.error('Your session has ended. Please log in again.');
+      }
+    });
 }
 
 export function login(email: string, password: string) {
