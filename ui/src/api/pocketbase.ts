@@ -31,6 +31,9 @@ if (authStore.isValid) {
         toast.error('Your session has ended. Please log in again.');
       }
     });
+} else if (authStore.token) {
+  // The SDK sends stored tokens even on sign-in, where an expired one causes a 401.
+  authStore.clear();
 }
 
 export function login(email: string, password: string) {

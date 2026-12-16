@@ -28,6 +28,31 @@ async function reload(fetch: typeof globalThis.fetch) {
   return { store: client.authStore, error };
 }
 
+it('allows password login after reloading with an expired session', async () => {
+  const { authStore } = await import('./pocketbase');
+  authStore.save(`test.${btoa(JSON.stringify({ exp: 1 }))}.expired`, user);
+  vi.resetModules();
+
+  const fetch = vi.fn<typeof globalThis.fetch>(async (_, options) => {
+    // PocketBase rejects stale authorization before checking the password.
+    if (new Headers(options?.headers).has('Authorization')) {
+      return Response.json({}, { status: 401 });
+    }
+    return Response.json({ token: renewed, record: user });
+  });
+  vi.stubGlobal('fetch', fetch);
+  const client = await import('./pocketbase');
+  expect(fetch).not.toHaveBeenCalled();
+  expect(client.authStore.record).toBeNull();
+
+  await client.login('user@example.com', 'test-password');
+  expect(fetch).toHaveBeenCalledOnce();
+  expect(String(fetch.mock.calls[0][0])).toMatch(
+    /\/users\/auth-with-password$/,
+  );
+  expect(client.authStore.token).toBe(renewed);
+});
+
 it('sends a JSON object and saves the refreshed session on reload', async () => {
   const fetch = vi
     .fn<typeof globalThis.fetch>()
