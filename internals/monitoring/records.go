@@ -1,7 +1,7 @@
 package monitoring
 
 import (
-	"github.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 	"github.com/prometheus/client_golang/prometheus"
 
 	"github.com/qxuken/gbp/internals/models"

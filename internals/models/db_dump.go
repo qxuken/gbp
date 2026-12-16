@@ -5,7 +5,7 @@ import (
 	"path"
 	"sync"
 
-	"github.com/pocketbase/pocketbase/core"
+	"ganigeorgiev.com/pocketbase/pocketbase/core"
 )
 
 // ensures that the DbDump struct satisfy the core.RecordProxy interface

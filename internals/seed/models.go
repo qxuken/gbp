@@ -1,7 +1,7 @@
 package seed
 
 import (
-	"github.com/pocketbase/pocketbase/tools/types"
+	"ganigeorgiev.com/pocketbase/pocketbase/tools/types"
 )
 
 type Icon []byte
